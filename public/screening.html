@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <style>html{background:#0b101d;color-scheme:dark}html[data-route-cut="loading"]::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#030305}</style>
+  <script src="/route.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101d">
+  <title>放映室 · オタクのひみつきち</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/site-dock.css">
+  <script type="module" src="/site-dock.js"></script>
+  <link rel="stylesheet" href="/screening.css?v=20261207.3">
+  <script type="module" src="/screening.js?v=20261207.3"></script>
+  <script type="module" src="/pet-widget.js"></script>
+</head>
+<body class="screening-document">
+<div class="site-header-reveal">
+  <button class="site-header-edge" type="button" aria-label="显示顶部工具栏" aria-controls="site-toolbar" aria-expanded="false"></button>
+<header class="site-header" id="site-toolbar" inert>
+  <div class="shell header-inner">
+    <a class="brand" href="/#top" data-route aria-label="オタクのひみつきち首页"><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+    <div class="header-actions">
+      <button class="manage-button" id="manage" type="button"><span id="manage-label">站长入口</span></button>
+    </div>
+  </div>
+</header>
+</div>
+<div class="site-dock">
+  <div class="site-dock-paper">
+    <button class="site-dock-tab" type="button" aria-controls="site-dock-links" aria-expanded="false">导航</button>
+    <nav class="site-dock-links" id="site-dock-links" aria-label="主导航" inert>
+      <a href="/#top" data-route>首页</a>
+      <a href="/collection" data-route>动漫碎碎念</a>
+      <a href="/screening" data-route aria-current="page">放映室</a>
+      <a href="/studio" data-route>制作站</a>
+      <a href="/ratings" data-route>番剧评分</a>
+      <a href="/timeline" data-route>时间线</a>
+      <a href="/about" data-route>关于小站</a>
+      <button class="site-dock-tools" type="button" id="site-dock-tools" aria-controls="site-toolbar">站点工具</button>
+    </nav>
+  </div>
+</div>
+<main class="shell screening-page" aria-label="放映室">
+  <div id="screening-message">
+    <p id="screening-status" role="status">正在翻找碎碎念…</p>
+    <a id="screening-archive" class="outline" href="/collection" data-route hidden>前往动漫碎碎念</a>
+    <button type="button" id="screening-retry" class="outline" hidden>重新读取</button>
+  </div>
+  <section class="screening-stage" id="screening-selection" aria-labelledby="screening-entry-title" hidden>
+    <div class="screening-sheet">
+      <div class="screening-selection">
+        <div class="screening-frame">
+          <img id="screening-image" alt="" decoding="async">
+        </div>
+        <div class="screening-details">
+          <div class="screening-copy">
+            <div class="card-meta"><span class="card-category" id="screening-category"></span><time id="screening-date"></time></div>
+            <h2 id="screening-entry-title" aria-live="polite"></h2>
+            <p id="screening-excerpt"></p>
+            <div class="screening-actions">
+              <a class="primary" id="screening-read">阅读全文</a>
+              <button type="button" class="outline" id="screening-next">换一篇</button>
+            </div>
+          </div>
+          <div class="screening-progress" id="screening-progress" aria-hidden="true" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer-inner">
+  <a class="brand" href="/#top" data-route><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+  <ul class="site-source-links" aria-label="素材来源"></ul>
+</div></footer>
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-heading"><h2 id="login-title">站长入口</h2><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+      <label>后台访问密钥<input id="key" type="password" required maxlength="256" autocomplete="current-password"></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary" type="submit">进入后台</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
