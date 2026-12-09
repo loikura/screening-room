@@ -151,6 +151,9 @@ async function load() {
       const response = await fetch('/api/entries?offset=' + loaded.length);
       if (!response.ok) throw new Error('无法读取碎碎念');
       page = await response.json();
+      if (!Array.isArray(page.entries) || (page.more && !page.entries.length)) {
+        throw new Error('分页没有返回可继续读取的条目');
+      }
       loaded.push(...page.entries);
     } while (page.more);
   } catch {
